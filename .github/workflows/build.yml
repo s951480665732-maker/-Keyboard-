@@ -20,7 +20,7 @@ jobs:
           java-version: '17'
 
       - name: Extract Android project
-        run: unzip -q LeetKeyboard.zip
+        run: unzip -q 'LeetKeyboard (1).zip'
 
       - name: Locate Android project
         run: |
