@@ -13,13 +13,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: gradle
-
       - name: Extract Android project
         run: |
           unzip -q LeetKeyboard.zip
@@ -30,9 +23,17 @@ jobs:
             echo "ANDROID_PROJECT=LeetKeyboard" >> "$GITHUB_ENV"
           else
             echo "Could not find Android project settings"
-            find . -maxdepth 3 -type f -name 'settings.gradle*' -print
+            find . -maxdepth 4 -type f -name 'settings.gradle*' -print
             exit 1
           fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: ${{ env.ANDROID_PROJECT }}/**/*.gradle*
 
       - name: Grant execute permission for Gradle wrapper
         run: chmod +x "$ANDROID_PROJECT/gradlew"
